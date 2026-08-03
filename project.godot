@@ -1,0 +1,106 @@
+; Engine configuration file.
+; Hand-authored for UAP-51. See docs/ROADMAP.md section 2 for why each value is here.
+; Format documented at https://docs.godotengine.org/en/stable/classes/class_projectsettings.html
+
+config_version=5
+
+[application]
+
+config/name="UAP-51"
+config/description="A hyper-speed 2D side-scrolling platformer. You pilot a UFO. Abduct the cows."
+run/main_scene="res://src/ui/main_menu/main_menu.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://assets/sprites/ui/icon.png"
+
+[autoload]
+
+GameState="*res://src/autoload/game_state.gd"
+AudioManager="*res://src/autoload/audio_manager.gd"
+SceneLoader="*res://src/autoload/scene_loader.gd"
+
+[display]
+
+; 384x216 is exactly 1/5 of 1920x1080 and 1/3.33 of 1280x720.
+window/size/viewport_width=384
+window/size/viewport_height=216
+; The window opens at 3x so the editor's play button gives something readable.
+window/size/window_width_override=1152
+window/size/window_height_override=648
+window/size/resizable=true
+; "viewport" renders at 384x216 then scales the whole image: crisp pixels for free.
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+
+[gui]
+
+theme/custom="res://assets/fonts/ui_theme.tres"
+
+[input]
+
+move_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":65)
+, Object(InputEventKey,"physical_keycode":4194319)
+, Object(InputEventJoypadButton,"button_index":13)
+, Object(InputEventJoypadMotion,"axis":0,"axis_value":-1.0)
+]
+}
+move_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":68)
+, Object(InputEventKey,"physical_keycode":4194321)
+, Object(InputEventJoypadButton,"button_index":14)
+, Object(InputEventJoypadMotion,"axis":0,"axis_value":1.0)
+]
+}
+thrust={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":32)
+, Object(InputEventKey,"physical_keycode":87)
+, Object(InputEventKey,"physical_keycode":4194320)
+, Object(InputEventJoypadButton,"button_index":0)
+]
+}
+abduct={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":74)
+, Object(InputEventKey,"physical_keycode":4194325)
+, Object(InputEventJoypadButton,"button_index":2)
+]
+}
+pause={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":4194305)
+, Object(InputEventJoypadButton,"button_index":6)
+]
+}
+restart={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":82)
+, Object(InputEventJoypadButton,"button_index":4)
+]
+}
+fullscreen={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":4194342)
+]
+}
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="hazard"
+2d_physics/layer_4="pickup"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; 0 = Nearest. Without this every pixel-art sprite comes out blurred.
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.043137, 0.05098, 0.121569, 1)

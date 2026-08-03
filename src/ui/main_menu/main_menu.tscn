@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/saucer.png" id="2_saucer"]
+
+[node name="MainMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137, 0.05098, 0.121569, 1)
+
+[node name="Saucer" type="Sprite2D" parent="."]
+position = Vector2(192, 58)
+scale = Vector2(2, 2)
+texture = ExtResource("2_saucer")
+
+[node name="Title" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 74.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 24
+text = "UAP-51"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.545, 0.909, 0.96, 1)
+text = "abduct everything, quickly"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 12.0
+offset_right = 50.0
+offset_bottom = 78.0
+theme_override_constants/separation = 2
+
+[node name="Play" type="Button" parent="Buttons"]
+text = "PLAY"
+
+[node name="LevelSelect" type="Button" parent="Buttons"]
+text = "LEVELS"
+
+[node name="Quit" type="Button" parent="Buttons"]
+text = "QUIT"
+
+[node name="Controls" type="Label" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+theme_override_colors/font_color = Color(0.353, 0.412, 0.533, 1)
+theme_override_font_sizes/font_size = 8
+text = "MOVE A/D    THRUST SPACE    ABDUCT J    RESTART R    PAUSE ESC"
+horizontal_alignment = 1

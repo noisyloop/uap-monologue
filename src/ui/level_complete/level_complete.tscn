@@ -1,0 +1,95 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/level_complete/level_complete.gd" id="1_complete"]
+
+[node name="LevelComplete" type="CanvasLayer"]
+layer = 15
+visible = false
+script = ExtResource("1_complete")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.043137, 0.05098, 0.121569, 0.8)
+
+[node name="Panel" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Title" type="Label" parent="Panel"]
+anchor_right = 1.0
+offset_top = 16.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 14
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="NewBest" type="Label" parent="Panel"]
+anchor_right = 1.0
+offset_top = 34.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.819608, 0.4, 1)
+text = "NEW BEST TIME"
+horizontal_alignment = 1
+
+[node name="Rows" type="GridContainer" parent="Panel"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 52.0
+offset_right = 70.0
+offset_bottom = 116.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 1
+columns = 2
+
+[node name="TimeLabel" type="Label" parent="Panel/Rows"]
+custom_minimum_size = Vector2(64, 0)
+text = "TIME"
+
+[node name="TimeValue" type="Label" parent="Panel/Rows"]
+custom_minimum_size = Vector2(64, 0)
+text = "0:00.00"
+horizontal_alignment = 2
+
+[node name="BestLabel" type="Label" parent="Panel/Rows"]
+text = "BEST"
+
+[node name="BestValue" type="Label" parent="Panel/Rows"]
+text = "--:--.--"
+horizontal_alignment = 2
+
+[node name="ParLabel" type="Label" parent="Panel/Rows"]
+text = "PAR"
+
+[node name="ParValue" type="Label" parent="Panel/Rows"]
+text = "--:--.--"
+horizontal_alignment = 2
+
+[node name="CowsLabel" type="Label" parent="Panel/Rows"]
+text = "COWS"
+
+[node name="CowsValue" type="Label" parent="Panel/Rows"]
+text = "0 / 0"
+horizontal_alignment = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Panel"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -40.0
+offset_right = 84.0
+offset_bottom = -18.0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Next" type="Button" parent="Panel/Buttons"]
+text = "NEXT"
+
+[node name="Retry" type="Button" parent="Panel/Buttons"]
+text = "RETRY"
+
+[node name="Levels" type="Button" parent="Panel/Buttons"]
+text = "LEVELS"

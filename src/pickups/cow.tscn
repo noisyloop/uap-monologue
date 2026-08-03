@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/pickups/cow.gd" id="1_cow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/cow.png" id="2_cow_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cow"]
+size = Vector2(12, 9)
+
+[node name="Cow" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_cow")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_cow_tex")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cow")
