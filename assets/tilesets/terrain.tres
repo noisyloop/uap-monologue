@@ -1,0 +1,32 @@
+[gd_resource type="TileSet" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/terrain.png" id="1_terrain"]
+
+; The atlas is 4 tiles across and 2 down, 16x16 each. Atlas coordinates are what
+; the levels are built from, so they are fixed by tools/build_levels.py as well:
+;   0:0 solid rock          1:0 rock with a lit top edge
+;   2:0 metal block         3:0 floor spikes      (no collision, a KillZone sits over it)
+;   0:1 background deco     1:1 thin platform     (solid across the top 6px only)
+;   2:1 ceiling spikes      (no collision, same reason as 3:0)
+; The physics polygons below are in tile-local pixels, so a full tile runs from
+; -8,-8 to 8,8.
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_terrain"]
+texture = ExtResource("1_terrain")
+texture_region_size = Vector2i(16, 16)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2, -8, -2)
+2:1/0 = 0
+
+[resource]
+tile_size = Vector2i(16, 16)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_terrain")

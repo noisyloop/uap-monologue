@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LevelList" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/level/level_data.gd" id="1_data_script"]
+[ext_resource type="Resource" path="res://resources/level_data/level_01.tres" id="2_level_01"]
+[ext_resource type="Resource" path="res://resources/level_data/level_02.tres" id="3_level_02"]
+[ext_resource type="Resource" path="res://resources/level_data/level_03.tres" id="4_level_03"]
+[ext_resource type="Resource" path="res://resources/level_data/level_04.tres" id="5_level_04"]
+[ext_resource type="Resource" path="res://resources/level_data/level_05.tres" id="6_level_05"]
+[ext_resource type="Resource" path="res://resources/level_data/level_06.tres" id="7_level_06"]
+[ext_resource type="Resource" path="res://resources/level_data/level_07.tres" id="8_level_07"]
+[ext_resource type="Resource" path="res://resources/level_data/level_08.tres" id="9_level_08"]
+[ext_resource type="Script" path="res://src/level/level_list.gd" id="10_list_script"]
+
+[resource]
+script = ExtResource("10_list_script")
+levels = Array[ExtResource("1_data_script")]([ExtResource("2_level_01"), ExtResource("3_level_02"), ExtResource("4_level_03"), ExtResource("5_level_04"), ExtResource("6_level_05"), ExtResource("7_level_06"), ExtResource("8_level_07"), ExtResource("9_level_08")])

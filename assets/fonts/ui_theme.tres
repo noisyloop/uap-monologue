@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3]
+
+; Assigned in Project Settings under gui/theme/custom, so every Control in the
+; game picks it up without a single theme override in a scene file.
+; The viewport is 384x216, so the default font size of 16 is enormous. 10 is
+; roughly the smallest size Godot's built-in font stays legible at.
+; Drop a real pixel font in assets/fonts/ and set default_font here when you have one.
+
+[resource]
+default_font_size = 10

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/level/level_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "level_05"
+display_name = "ASCENT"
+scene_path = "res://levels/level_05.tscn"
+music_path = "res://assets/audio/music/level_05.wav"
+cow_total = 10
+par_time = 50.0

@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://src/player/saucer_visuals.tscn" id="2_visuals"]
+[ext_resource type="PackedScene" path="res://src/player/tractor_beam.tscn" id="3_beam"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 3.0
+height = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurt"]
+radius = 2.5
+height = 14.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Visuals" parent="." instance=ExtResource("2_visuals")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_hurt")
+
+[node name="TractorBeam" parent="." instance=ExtResource("3_beam")]
+position = Vector2(0, 3)

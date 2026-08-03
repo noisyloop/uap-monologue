@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/pause_menu/pause_menu.gd" id="1_pause"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 20
+visible = false
+script = ExtResource("1_pause")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.043137, 0.05098, 0.121569, 0.72)
+
+[node name="Panel" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Title" type="Label" parent="Panel"]
+anchor_right = 1.0
+offset_top = 46.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 16
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Panel"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 76.0
+offset_right = 50.0
+offset_bottom = 160.0
+theme_override_constants/separation = 2
+
+[node name="Resume" type="Button" parent="Panel/Buttons"]
+text = "RESUME"
+
+[node name="Restart" type="Button" parent="Panel/Buttons"]
+text = "RESTART"
+
+[node name="Levels" type="Button" parent="Panel/Buttons"]
+text = "LEVELS"
+
+[node name="Quit" type="Button" parent="Panel/Buttons"]
+text = "MAIN MENU"
